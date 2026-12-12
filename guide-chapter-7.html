@@ -1602,4 +1602,672 @@ function captionText(fig) {
 })();
 </script>
 <!--/gt:script-->
+<!--a3:layer-->
+<style>
+/* ===== Guide Amendment A3 layer (Chapters 6/7 rollout, 12 Dec 2026) =====
+   Presentation only. Removing this block and its script restores the base
+   file byte-for-byte. Colours are the chapters' own Branding V2 tokens
+   (--gold #D4AF6A); these chapters do not define --gold2, so the gold is
+   named locally as --a3-gold. */
+
+/* --- Item 1: component numbers are already visible in these chapters
+   (span.cno: light digits on a dark disc — verified first-hand in the
+   harness); the layer adds only the two-way wiring's affordances. --- */
+table.a3-legend td.a3-numcell{cursor:pointer}
+table.a3-legend td.a3-numcell:focus-visible{outline:2px solid #D4AF6A;outline-offset:-2px}
+table.a3-legend td.a3-numcell:hover .cno{border-color:#D4AF6A;color:#fff}
+.co-marker.a3-cursor{cursor:pointer}
+.co-marker.a3-cursor:focus-visible{outline:2px solid #fff;outline-offset:1px}
+@keyframes a3-ring{0%{box-shadow:0 0 0 2px #070603,0 0 0 3px #D4AF6A}55%{box-shadow:0 0 0 2px #070603,0 0 0 12px rgba(212,175,106,0)}100%{box-shadow:0 0 0 2px #070603,0 0 0 3px #D4AF6A}}
+.co-marker.a3-flash{animation:a3-ring 1.05s ease-out 2;z-index:7}
+@keyframes a3-rowflash{0%,100%{background:transparent}50%{background:rgba(212,175,106,.22)}}
+table.a3-legend tr.a3-flash td{animation:a3-rowflash 1s ease-in-out 2}
+table.a3-legend tr.gt-flash td{animation:a3-rowflash 1s ease-in-out 2}
+table.steps tr.a3-flash td{animation:a3-rowflash 1s ease-in-out 2}
+
+/* --- Items 3 + 5: step snapshots lead the step's action cell --- */
+.a3-snap{position:relative;display:block;width:100%;max-width:340px;aspect-ratio:16/10;
+  overflow:hidden;border:1px solid #4a3d1c;border-radius:8px;background:#0B0906;
+  margin:0 0 8px;cursor:zoom-in;flex:none}
+.a3-snap img{position:absolute;max-width:none;user-select:none;-webkit-user-drag:none}
+.a3-snap .a3-tag{position:absolute;left:6px;bottom:6px;z-index:2;background:rgba(7,6,3,.86);
+  color:#D4AF6A;border:1px solid #D4AF6A;border-radius:20px;padding:1px 8px;
+  font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:700;letter-spacing:.04em}
+.a3-snap:hover,.a3-snap:focus-visible{border-color:#D4AF6A;outline:none;
+  box-shadow:0 0 0 2px rgba(212,175,106,.45)}
+.a3-nosnap{display:block;border:1px dashed #4a3d1c;border-radius:8px;color:var(--muted);
+  font-size:12.5px;padding:8px 10px;margin:0 0 8px;max-width:340px}
+/* --- Item 6: in Watch mode the playing step's snapshot carries the ring --- */
+table.steps tr.gm-current .a3-snap{border-color:#D4AF6A;
+  box-shadow:0 0 0 2px #D4AF6A,0 0 24px rgba(212,175,106,.35)}
+
+/* --- Item 4: the tour card's snapshot, above the step's words --- */
+.a3-tour-snap{position:relative;width:100%;height:150px;flex:none;overflow:hidden;
+  border:1px solid #4a3d1c;border-radius:8px;background:#0B0906;margin:6px 0 8px}
+.a3-tour-snap img{position:absolute;max-width:none;user-select:none;-webkit-user-drag:none}
+.a3-tour-snap .a3-tag{position:absolute;left:6px;bottom:6px;z-index:2;background:rgba(7,6,3,.86);
+  color:#D4AF6A;border:1px solid #D4AF6A;border-radius:20px;padding:1px 8px;
+  font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:700;letter-spacing:.04em}
+.a3-tour-snap .a3-tour-nosnap{display:flex;align-items:center;justify-content:center;height:100%;
+  color:var(--muted);font-size:13px;padding:10px;text-align:center}
+
+/* --- Item 7: schematic step strip — each box's control, beside the schematic --- */
+.a3-strip{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.a3-tile{position:relative;width:148px;border:1px solid #3a3120;
+  border-radius:8px;background:#14100A;padding:6px;cursor:pointer;text-align:left;color:var(--cream,#ECE6DA)}
+.a3-tile:hover,.a3-tile:focus-visible{border-color:#D4AF6A;outline:none;
+  box-shadow:0 0 0 2px rgba(212,175,106,.4)}
+.a3-tile .a3-snap{max-width:none;margin:0 0 6px;cursor:pointer}
+.a3-tile .a3-nosnap{max-width:none;margin:0 0 6px}
+.a3-tile .a3-tile-t{display:block;font-size:11.5px;font-weight:600;line-height:1.3;color:#ECE6DA}
+.a3-tile .a3-tile-r{display:block;font-family:"JetBrains Mono",monospace;font-size:10px;
+  color:#D4AF6A;letter-spacing:.05em;margin-top:2px}
+figure.schem svg .a3-node{cursor:pointer}
+figure.schem svg rect.a3-node:hover{stroke:#D4AF6A;stroke-width:2.2}
+figure.schem svg rect.a3-node:focus-visible{outline:2px solid #D4AF6A;outline-offset:1px}
+
+/* --- Item 3 pop-up: the enlarged snapshot --- */
+.a3-pop{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;
+  background:rgba(4,3,2,.78);padding:18px}
+.a3-pop[hidden]{display:none !important}
+.a3-pop-card{background:#14100A;border:1px solid #D4AF6A;border-radius:12px;
+  max-width:880px;width:100%;max-height:92vh;overflow:auto;padding:14px 16px;
+  box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.a3-pop-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.a3-pop-title{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;
+  letter-spacing:.08em;color:#D4AF6A;text-transform:uppercase}
+.a3-pop-close{background:#231D12;color:#ECE6DA;border:1px solid #4a3d1c;border-radius:8px;
+  font-size:16px;line-height:1;padding:6px 11px;cursor:pointer}
+.a3-pop-close:hover{border-color:#D4AF6A;color:#D4AF6A}
+.a3-pop .a3-snap{max-width:none;cursor:default;margin:0}
+.a3-pop-see{color:#ECE6DA;font-size:14.5px;line-height:1.5;margin:10px 0 2px}
+.a3-pop-see b{color:#D4AF6A}
+
+@media (max-width:760px){
+  .a3-snap{max-width:none}
+  .a3-tile{width:calc(50% - 4px)}
+  .a3-tour-snap{height:120px}
+  .a3-pop{padding:8px}
+}
+@media (prefers-reduced-motion: reduce){
+  .co-marker.a3-flash,table.a3-legend tr.a3-flash td,table.a3-legend tr.gt-flash td,
+  table.steps tr.a3-flash td{animation-duration:.01s;animation-iteration-count:1}
+}
+
+</style>
+<script>window.__a3cfg={ch:7,mode:"markers"};</script>
+<script>
+/* ===== Guide Amendment A3 layer — Chapters 6/7 rollout (12 Dec 2026) =====
+   Additive presentation layer implementing Earie's seven A3 rulings on the
+   frozen tour-draft chapters, following the Chapter 1 pattern build. It
+   reads each chapter's own DOM (the same structures its tour engine reads)
+   and adds: two-way diagram<->list navigation for every call-out component
+   (1), step snapshots cropped by CSS from the chapter's existing captures
+   (3, 5), tour-card snapshots in step order (4), Watch-mode snapshot
+   emphasis (6, CSS), and schematic illustration strips with box clicks (7).
+   Stage assignment replicates the chapter's OWN tour engine rules:
+   - mode "captions" (Ch.6): the caption rule — the chapter's task captures
+     carry no step markers, so every snapshot is a screen snapshot.
+   - mode "markers" (Ch.7): the lit-target rule — (a) the marker a figure's
+     caption names as the command input, (b) a marker numbered as the step,
+     (c) the figure's only marker inside its captioned range.
+   Item 2 (header info dots): no element exists in the guide's own chrome —
+   see the chapter's A3 verification file. */
+(function () {
+  "use strict";
+  var CFG = window.__a3cfg || { ch: 0, mode: "markers" };
+  var FALLBACK = "No verified capture covers this step.";
+  var REDUCED = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var BEHAV = REDUCED ? "auto" : "smooth";
+  function $(sel, el) { return (el || document).querySelector(sel); }
+  function $all(sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); }
+  function flash(el, cls, ms) {
+    if (!el) return;
+    el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls);
+    setTimeout(function () { el.classList.remove(cls); }, ms || 2300);
+  }
+  function scrollCentre(el) { if (el) el.scrollIntoView({ block: "center", behavior: BEHAV }); }
+
+  /* ---------- section data: the engine's own reading of a task ---------- */
+  function captionText(fig) {
+    var caps = fig.querySelectorAll("figcaption"), t = "";
+    for (var ci = 0; ci < caps.length; ci++) { if (caps[ci].textContent.trim()) { t = caps[ci].textContent; break; } }
+    return t;
+  }
+  /* Ch.7 engine: first "step(s) N(-M)" in the caption. */
+  function captionStepRange(cap) {
+    var m = /steps?\s+(\d+)(?:\s*[–—-]\s*(\d+))?/i.exec(cap || "");
+    if (m) return [parseInt(m[1], 10), m[2] ? parseInt(m[2], 10) : parseInt(m[1], 10)];
+    return null;
+  }
+  /* Ch.6 engine: the chapter names a capture's steps four ways.
+     FAITHFULNESS NOTE: the shipped engine's regex stores its two
+     word-boundary escapes as raw backspace bytes (0x08), so its
+     read/works phrasings never match a real caption; the \x08
+     escapes below replicate the shipped engine's behaviour
+     exactly (proven by the harness's step-for-step cross-check
+     against window.__gt.stageFor). */
+  function captionStepSet(cap) {
+    var set = {}, m;
+    var re = /\(steps?\s+(\d+)(?:\s*[–—-]\s*(\d+))?\)|after step\s+(\d+)|steps?\s+(\d+)(?:\s*[–—-]\s*(\d+))?\s+(?:read|reads|work|works)\x08|steps?\s+(\d+)\s+and\s+(\d+)\s+(?:read|reads|work|works)\x08/gi;
+    function add(x, y) { for (var k = x; k <= y; k++) set[k] = true; }
+    while ((m = re.exec(cap || ""))) {
+      if (m[1]) add(parseInt(m[1], 10), m[2] ? parseInt(m[2], 10) : parseInt(m[1], 10));
+      else if (m[3]) add(parseInt(m[3], 10), parseInt(m[3], 10));
+      else if (m[4]) add(parseInt(m[4], 10), m[5] ? parseInt(m[5], 10) : parseInt(m[4], 10));
+      else if (m[6]) { add(parseInt(m[6], 10), parseInt(m[6], 10)); add(parseInt(m[7], 10), parseInt(m[7], 10)); }
+    }
+    return set;
+  }
+  function sectionData(sec) {
+    var rows = $all("table.steps tr", sec).filter(function (tr) { return tr.querySelector("td.sn"); });
+    var steps = rows.map(function (tr) {
+      var cells = tr.querySelectorAll("td");
+      var cls = cells[0].className || "";
+      var tm = /(DO|CHECK|APPROVE|REFUSAL)\s*$/.exec(cells[0].textContent);
+      var type = /t-approve/.test(cls) ? "APPROVE" : /t-refuse/.test(cls) ? "REFUSAL" :
+                 /t-check/.test(cls) ? "CHECK" : /t-do/.test(cls) ? "DO" : (tm ? tm[1] : "DO");
+      return { n: parseInt(cells[0].textContent, 10), type: type, row: tr,
+               doCell: cells[1], seeText: cells[3] ? cells[3].textContent.trim() : "" };
+    });
+    var figs = $all("figure.shot", sec).map(function (f) {
+      var markers = $all(".co-marker", f).map(function (mk) {
+        return { num: parseInt(mk.textContent, 10), x: parseFloat(mk.style.left), y: parseFloat(mk.style.top), el: mk };
+      });
+      var cap = captionText(f);
+      var im = f.querySelector("img");
+      var inputMarker = null;
+      var imm = /command input \(marker (\d+)/.exec(cap);
+      if (imm) inputMarker = parseInt(imm[1], 10);
+      return { el: f, img: im, src: im ? im.getAttribute("src") : null, markers: markers,
+               range: captionStepRange(cap), stepset: captionStepSet(cap), inputMarker: inputMarker };
+    });
+    return { sec: sec, steps: steps, figs: figs };
+  }
+  /* Ch.7 engine lit-target rule (verbatim logic). */
+  function markerForStep(data, k) {
+    var step = data.steps[k - 1]; if (!step) return null;
+    var i, f, hit;
+    if (stepHasCmd(data, k)) {
+      for (i = 0; i < data.figs.length; i++) {
+        f = data.figs[i];
+        if (f.inputMarker != null && f.range && k >= f.range[0] && k <= f.range[1]) {
+          hit = f.markers.filter(function (m) { return m.num === f.inputMarker; });
+          if (hit.length) return { fi: i, mark: hit[0] };
+        }
+      }
+    }
+    for (i = 0; i < data.figs.length; i++) {
+      hit = data.figs[i].markers.filter(function (m) { return m.num === k; });
+      if (hit.length) return { fi: i, mark: hit[0] };
+    }
+    for (i = 0; i < data.figs.length; i++) {
+      f = data.figs[i];
+      if (f.range && k >= f.range[0] && k <= f.range[1] && f.markers.length === 1) return { fi: i, mark: f.markers[0] };
+    }
+    return null;
+  }
+  function stepHasCmd(data, k) {
+    var tr = data.steps[k - 1] ? data.steps[k - 1].row : null;
+    if (!tr) return false;
+    var cells = tr.querySelectorAll("td");
+    return !!(cells[1] && cells[1].querySelector("code"));
+  }
+  function stageFor(data, k) {
+    var figs = data.figs, i, r;
+    if (!figs.length) return null;
+    if (CFG.mode === "captions") {
+      /* Ch.6 engine: a figure whose caption claims exactly this step wins;
+         else the first figure claiming it; else the figure with the
+         greatest assigned step at or before it; else the first figure. */
+      for (i = 0; i < figs.length; i++) { if (figs[i].stepset && figs[i].stepset[k] && Object.keys(figs[i].stepset).length === 1) return { fi: i, marks: [] }; }
+      for (i = 0; i < figs.length; i++) { if (figs[i].stepset && figs[i].stepset[k]) return { fi: i, marks: [] }; }
+      var cand = -1, best = -1;
+      for (i = 0; i < figs.length; i++) {
+        var ks = Object.keys(figs[i].stepset || {}).map(Number).filter(function (x) { return x <= k; });
+        if (ks.length) { var mx = Math.max.apply(null, ks); if (mx > best) { best = mx; cand = i; } }
+      }
+      if (cand >= 0) return { fi: cand, marks: [] };
+      return { fi: 0, marks: [] };
+    }
+    /* Ch.7 engine stage rule. */
+    var mf = markerForStep(data, k);
+    if (mf) return { fi: mf.fi, marks: [mf.mark] };
+    for (i = 0; i < figs.length; i++) { r = figs[i].range; if (r && k >= r[0] && k <= r[1]) return { fi: i, marks: [] }; }
+    var cand2 = -1;
+    for (i = 0; i < figs.length; i++) { r = figs[i].range; if (r && r[0] <= k) cand2 = i; }
+    if (cand2 >= 0) return { fi: cand2, marks: [] };
+    return { fi: 0, marks: [] };
+  }
+  var dataCache = new Map();
+  function dataFor(sec) {
+    if (!dataCache.has(sec)) dataCache.set(sec, sectionData(sec));
+    return dataCache.get(sec);
+  }
+  function snapInfo(data, k) {
+    var st = stageFor(data, k);
+    if (!st) return null;
+    var fig = data.figs[st.fi];
+    if (!fig || !fig.src) return null;
+    var mk = st.marks.length ? st.marks[0] : null;
+    return { fig: fig, marker: mk ? { num: mk.num, x: mk.x, y: mk.y, el: mk.el } : null,
+             kind: mk ? "marker" : "screen" };
+  }
+
+  /* ---------- snapshots: a CSS crop of an existing capture ---------- */
+  var liveSnaps = [];
+  function makeSnap(info, stepN, big) {
+    var d = document.createElement("div");
+    d.className = "a3-snap"; d.setAttribute("data-a3-kind", info.kind);
+    d.setAttribute("data-a3-step", String(stepN));
+    var img = document.createElement("img");
+    img.alt = ""; img.src = info.fig.src;
+    img.setAttribute("data-iw", info.fig.img ? info.fig.img.naturalWidth || "" : "");
+    img.setAttribute("data-ih", info.fig.img ? info.fig.img.naturalHeight || "" : "");
+    d.appendChild(img);
+    var tag = document.createElement("span");
+    tag.className = "a3-tag";
+    tag.textContent = info.kind === "marker" ? "COMPONENT №" + info.marker.num : "SCREEN";
+    d.appendChild(tag);
+    d._info = info; d._big = !!big;
+    liveSnaps.push(d);
+    return d;
+  }
+  function layoutSnap(d) {
+    var img = d.querySelector("img");
+    if (!img || !d._info) return;
+    var iw = parseInt(img.getAttribute("data-iw"), 10), ih = parseInt(img.getAttribute("data-ih"), 10);
+    if (!iw || !ih) {
+      var srcImg = d._info && d._info.fig ? d._info.fig.img : null;
+      if (srcImg && srcImg.naturalWidth) { iw = srcImg.naturalWidth; ih = srcImg.naturalHeight; }
+      else {
+        /* capture not decoded yet (data-URI images decode lazily) — retry
+           a few times rather than leaving the crop unlaid-out */
+        d._retries = (d._retries || 0) + 1;
+        if (d._retries <= 10 && d.isConnected) setTimeout(function () { layoutSnap(d); }, 300);
+        return;
+      }
+    }
+    var cw = d.clientWidth, ch = d.clientHeight;
+    if (!cw || !ch) {
+      /* not laid out yet (e.g. the tour card is mid-open) — retry as with
+         an undecoded capture, rather than dropping the layout silently */
+      d._retries = (d._retries || 0) + 1;
+      if (d._retries <= 10 && d.isConnected) setTimeout(function () { layoutSnap(d); }, 300);
+      return;
+    }
+    var info = d._info, z = d._big ? 2.4 : (info.kind === "marker" ? 3.1 : 1.5);
+    var dispW = cw * z, dispH = dispW * ih / iw;
+    var mx = info.marker ? info.marker.x / 100 : 0.5;
+    var my = info.marker ? info.marker.y / 100 : 0.16;
+    var left = cw / 2 - mx * dispW, top = ch / 2 - my * dispH;
+    left = Math.min(0, Math.max(cw - dispW, left));
+    top = dispH <= ch ? (ch - dispH) / 2 : Math.min(0, Math.max(ch - dispH, top));
+    img.style.width = dispW + "px"; img.style.height = dispH + "px";
+    img.style.left = left + "px"; img.style.top = top + "px";
+  }
+  function layoutAll() { liveSnaps.forEach(function (d) { if (d.isConnected) layoutSnap(d); }); }
+  var rszT = null;
+  window.addEventListener("resize", function () { clearTimeout(rszT); rszT = setTimeout(layoutAll, 160); });
+  window.addEventListener("load", function () { setTimeout(layoutAll, 60); });
+
+  /* ---------- the snapshot pop-up (item 3) ---------- */
+  var pop = document.createElement("div");
+  pop.className = "a3-pop"; pop.hidden = true;
+  pop.setAttribute("role", "dialog"); pop.setAttribute("aria-modal", "true");
+  pop.setAttribute("aria-label", "Step snapshot");
+  pop.innerHTML = "<div class=\"a3-pop-card\"><div class=\"a3-pop-head\">" +
+    "<span class=\"a3-pop-title\"></span>" +
+    "<button type=\"button\" class=\"a3-pop-close\" aria-label=\"Close snapshot\">&times;</button></div>" +
+    "<div class=\"a3-pop-host\"></div><p class=\"a3-pop-see\"></p></div>";
+  document.body.appendChild(pop);
+  var popTitle = pop.querySelector(".a3-pop-title"), popHost = pop.querySelector(".a3-pop-host"),
+      popSee = pop.querySelector(".a3-pop-see"), lastFocus = null;
+  function closePop() { pop.hidden = true; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+  pop.querySelector(".a3-pop-close").addEventListener("click", closePop);
+  pop.addEventListener("click", function (e) { if (e.target === pop) closePop(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !pop.hidden) closePop(); });
+  function openPop(data, step) {
+    var info = snapInfo(data, step.n);
+    if (!info) return;
+    lastFocus = document.activeElement;
+    popTitle.textContent = "Step " + step.n + " · " + step.type + " — the component this step uses";
+    popHost.innerHTML = "";
+    var snap = makeSnap(info, step.n, true);
+    popHost.appendChild(snap);
+    popSee.innerHTML = "";
+    var b = document.createElement("b"); b.textContent = "What you should see next — ";
+    popSee.appendChild(b); popSee.appendChild(document.createTextNode(step.seeText));
+    pop.hidden = false;
+    requestAnimationFrame(function () { layoutSnap(snap); });
+    pop.querySelector(".a3-pop-close").focus();
+  }
+
+  /* ---------- item 1: component list <-> call-out diagram, two-way ----------
+     The legend table is found exactly as the tour engine finds it: the
+     first table outside a task section whose first row names "Component".
+     Call-out markers are the .co-marker elements outside any section.
+     The engine already wires marker -> legend row; the layer adds the
+     legend -> diagram direction, keyboard operation both ways, and the
+     settle re-flash for long scrolls (as in Ch.1). */
+  var legendTable = null;
+  $all("table").forEach(function (tb) {
+    if (legendTable || tb.closest("section")) return;
+    var firstRow = tb.querySelector("tr");
+    if (firstRow && /Component/.test(firstRow.textContent)) legendTable = tb;
+  });
+  var legendRows = {}, diagramMarkers = {};
+  function flashOnSettle(els) {
+    var t = null;
+    function onScroll() {
+      clearTimeout(t);
+      t = setTimeout(function () {
+        window.removeEventListener("scroll", onScroll);
+        els.forEach(function (el) { if (el) flash(el, "a3-flash", 2300); });
+      }, 280);
+    }
+    window.addEventListener("scroll", onScroll);
+    setTimeout(function () { window.removeEventListener("scroll", onScroll); }, 6000);
+  }
+  function gotoDiagram(n) {
+    var mk = diagramMarkers[n];
+    if (!mk) return;
+    scrollCentre(mk); flash(mk, "a3-flash", 2300);
+    var row = legendRows[n]; if (row) flash(row, "a3-flash", 2300);
+    flashOnSettle([mk]);
+  }
+  function gotoLegend(n) {
+    var row = legendRows[n];
+    if (!row) return;
+    scrollCentre(row); flash(row, "a3-flash", 2300);
+    var mk = diagramMarkers[n]; if (mk) flash(mk, "a3-flash", 2300);
+    flashOnSettle([row]);
+  }
+  $all(".co-marker").forEach(function (mk) {
+    if (mk.closest("section")) return; // task-section markers are not call-out markers
+    var n = parseInt(mk.textContent, 10);
+    if (!isNaN(n)) diagramMarkers[n] = mk;
+    mk.classList.add("a3-cursor");
+    mk.setAttribute("tabindex", "0"); mk.setAttribute("role", "button");
+    mk.setAttribute("aria-label", "Component " + mk.textContent.trim() + " — go to its entry in the component list");
+    mk.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); mk.click(); }
+    });
+    /* the engine's own marker->list click also gets the settle re-flash */
+    mk.addEventListener("click", function () { var row = legendRows[n]; if (row) flashOnSettle([row]); });
+  });
+  if (legendTable) {
+    legendTable.classList.add("a3-legend");
+    $all("tr", legendTable).forEach(function (tr) {
+      var td = tr.querySelector("td");
+      if (!td) return;
+      var n = parseInt(td.textContent, 10);
+      if (isNaN(n)) return;
+      legendRows[n] = tr;
+      td.classList.add("a3-numcell");
+      td.setAttribute("tabindex", "0"); td.setAttribute("role", "button");
+      td.setAttribute("aria-label", "Component " + n + " — go to its marker on the call-out diagram");
+      td.addEventListener("click", function () { gotoDiagram(n); });
+      td.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); gotoDiagram(n); }
+      });
+    });
+  }
+
+  /* ---------- task sections (the engines' own discovery) ---------- */
+  var taskSecs = $all("section").filter(function (sec) {
+    return !!sec.querySelector("h3.task") && !!sec.querySelector("table.steps");
+  });
+  taskSecs.forEach(function (sec, i) { if (!sec.id) sec.id = "gt-task-" + (i + 1); });
+
+  /* ---------- items 3 + 5: a snapshot leads every step's action cell ---------- */
+  var coverage = { marker: 0, screen: 0, none: 0, tasks: {} };
+  taskSecs.forEach(function (sec) {
+    var data = dataFor(sec);
+    var c = { marker: 0, screen: 0, none: 0, steps: data.steps.length };
+    data.steps.forEach(function (step) {
+      var info = snapInfo(data, step.n);
+      if (!info) {
+        c.none++;
+        var note = document.createElement("span");
+        note.className = "a3-nosnap";
+        note.textContent = FALLBACK;
+        step.doCell.insertBefore(note, step.doCell.firstChild);
+        return;
+      }
+      c[info.kind]++;
+      var snap = makeSnap(info, step.n, false);
+      snap.setAttribute("role", "button"); snap.setAttribute("tabindex", "0");
+      snap.setAttribute("aria-label", "Snapshot of the component step " + step.n + " uses — activate for a larger view");
+      snap.addEventListener("click", function () { openPop(data, step); });
+      snap.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openPop(data, step); }
+      });
+      step.doCell.insertBefore(snap, step.doCell.firstChild);
+    });
+    coverage.marker += c.marker; coverage.screen += c.screen; coverage.none += c.none;
+    coverage.tasks[sec.id] = c;
+  });
+
+  /* ---------- item 4: the taken tour shows the snapshots in order ---------- */
+  var tourState = { gt: null };
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    function closestAttr(name) { return t.closest ? t.closest("[" + name + "]") : null; }
+    var tc = closestAttr("data-gt-tcitem"); if (tc) tourState.gt = tc.getAttribute("data-gt-tcitem");
+    var tb = closestAttr("data-gt-tour"); if (tb) { var s1 = tb.closest("section"); if (s1) tourState.gt = s1.id; }
+    var st2 = closestAttr("data-gt-start"); if (st2) { var s3 = st2.closest("section"); if (s3) tourState.gt = s3.id; }
+    var nx = closestAttr("data-gt-next"); if (nx && nx.getAttribute("data-gt-nextid")) tourState.gt = nx.getAttribute("data-gt-nextid");
+  }, true);
+  (function wireTourCard() {
+    var card = document.querySelector("[data-gt-card]");
+    if (!card || card.getAttribute("data-a3-wired")) return;
+    card.setAttribute("data-a3-wired", "1");
+    var see = card.querySelector("[data-gt-see]");
+    var host = document.createElement("div");
+    host.className = "a3-tour-snap"; host.hidden = true; host._big = false;
+    var timg = document.createElement("img"); timg.alt = ""; host.appendChild(timg);
+    var ttag = document.createElement("span"); ttag.className = "a3-tag"; host.appendChild(ttag);
+    var tnote = document.createElement("span"); tnote.className = "a3-tour-nosnap";
+    tnote.textContent = FALLBACK; tnote.hidden = true; host.appendChild(tnote);
+    if (see) card.insertBefore(host, see); else card.appendChild(host);
+    liveSnaps.push(host);
+    var label = card.querySelector("[data-gt-cardstep]");
+    function sync() {
+      var secId = tourState.gt;
+      var prevStep = host.getAttribute("data-a3-step");
+      if (!secId || card.hidden) { host.hidden = true; return; }
+      var m = /Step\s+(\d+)\s+of\s+(\d+)/.exec(label ? label.textContent : "");
+      if (!m) { host.hidden = true; return; }
+      var sec = document.getElementById(secId);
+      if (!sec) { host.hidden = true; return; }
+      var data = dataFor(sec);
+      var k = parseInt(m[1], 10);
+      if (prevStep !== String(k)) host._retries = 0;
+      var info = snapInfo(data, k);
+      host.setAttribute("data-a3-step", String(k));
+      host.setAttribute("data-a3-task", secId);
+      if (!info) {
+        /* capture-less step: the fallback shows in sequence, on its face */
+        host.hidden = false; host._info = null;
+        timg.removeAttribute("src"); ttag.textContent = ""; tnote.hidden = false;
+        host.setAttribute("data-a3-kind", "none");
+        return;
+      }
+      tnote.hidden = true;
+      host.hidden = false;
+      if (host.getAttribute("data-a3-step") !== String(k)) host._retries = 0;
+      host._info = info;
+      host.setAttribute("data-a3-kind", info.kind);
+      timg.src = info.fig.src;
+      timg.setAttribute("data-iw", info.fig.img ? info.fig.img.naturalWidth || "" : "");
+      timg.setAttribute("data-ih", info.fig.img ? info.fig.img.naturalHeight || "" : "");
+      ttag.textContent = info.kind === "marker" ? "COMPONENT №" + info.marker.num : "SCREEN";
+      requestAnimationFrame(function () { layoutSnap(host); });
+      setTimeout(function () { layoutSnap(host); }, 350);
+    }
+    if (label) new MutationObserver(sync).observe(label, { childList: true, characterData: true, subtree: true });
+    new MutationObserver(sync).observe(card, { attributes: true, attributeFilter: ["hidden"] });
+    setInterval(function () { if (!card.hidden) sync(); }, 900);
+    host._sync = sync;
+  })();
+
+  /* ---------- item 7: schematic boxes illustrate + link ----------
+     Grouping replicates the chapter engine's own parseSchematic (rect-led
+     groups, "Steps N" ranges carried forward, seq mode otherwise). */
+  function normName(s) {
+    return (s || "").toLowerCase().replace(/[—–]/g, " ").replace(/[^a-z0-9 ]/g, " ")
+      .replace(/\s+/g, " ").trim();
+  }
+  var legendByNorm = {};
+  if (legendTable) {
+    $all("tr", legendTable).forEach(function (tr) {
+      var tds = tr.querySelectorAll("td");
+      if (tds.length < 2) return;
+      var n = parseInt(tds[0].textContent, 10);
+      var b = tds[1].querySelector("b");
+      var raw = b ? b.textContent : tds[1].textContent;
+      var nm = normName(raw);
+      if (!isNaN(n) && nm) {
+        legendByNorm[nm] = n;
+        var head = normName(raw.split("—")[0]);
+        if (head && head.length >= 4 && !(head in legendByNorm)) legendByNorm[head] = n;
+      }
+    });
+  }
+  function legendMatch(title) {
+    var nt = normName(title).replace(/^steps?\s+\d+(\s+\d+)?\s*/, "").replace(/^\d+\s*/, "");
+    if (!nt || nt.length < 4) return null;
+    var keys = Object.keys(legendByNorm), best = null;
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      if (nt === k || (k.length >= 4 && nt.length >= 4 && (nt.indexOf(k) === 0 || k.indexOf(nt) === 0))) {
+        if (!best || k.length > best.length) best = k;
+      }
+    }
+    return best ? legendByNorm[best] : null;
+  }
+  function parseGroups(svg) {
+    var groups = [], cur = null, pending = [], pendingSz = [];
+    Array.prototype.forEach.call(svg.children, function (el) {
+      var tag = el.tagName.toLowerCase();
+      if (tag === "defs" || tag === "line") return;
+      if (tag === "rect") { cur = { els: [el], texts: pending.slice(), sizes: pendingSz.slice(), range: null }; pending = []; pendingSz = []; groups.push(cur); return; }
+      if (tag === "text") {
+        var sz = parseFloat(el.getAttribute("font-size") || "10");
+        if (cur) { cur.els.push(el); cur.texts.push(el.textContent); cur.sizes.push(sz); }
+        else { pending.push(el.textContent); pendingSz.push(sz); }
+        return;
+      }
+      if (cur) cur.els.push(el);
+    });
+    groups.forEach(function (g) {
+      var best = null;
+      g.texts.forEach(function (t) {
+        var m = /Steps?\s+(\d+)\s*(?:[–—-]\s*(\d+))?/.exec(t);
+        if (m) { var r = [parseInt(m[1], 10), m[2] ? parseInt(m[2], 10) : parseInt(m[1], 10)]; if (!best || r[0] < best[0]) best = r; }
+      });
+      g.range = best;
+    });
+    var prev = null;
+    groups.forEach(function (g) {
+      if (g.range) prev = g.range; else if (prev) g.range = prev; else g.range = [1, 1];
+      g.title = g.texts.length ? g.texts[0] : "";
+      for (var ti = 0; ti < g.texts.length; ti++) { if ((g.sizes[ti] || 0) >= 11) { g.title = g.texts[ti]; break; } }
+    });
+    var withRange = groups.filter(function (g) { return /Steps?\s+\d/.test(g.texts.join(" ")); }).length;
+    return { groups: groups, mode: (groups.length && withRange >= Math.ceil(groups.length / 2)) ? "range" : "seq" };
+  }
+  function cleanTitle(t) {
+    return (t || "").replace(/^\s*\d+\s*·\s*/, "").trim();
+  }
+  var schemStats = { groups: 0, diagram: 0, stage: 0, strips: 0 };
+  taskSecs.forEach(function (sec) {
+    var fig = sec.querySelector("figure.schem");
+    if (!fig) return;
+    var svg = fig.querySelector("svg");
+    if (!svg) return;
+    var data = dataFor(sec);
+    var parsed = parseGroups(svg);
+    var strip = document.createElement("div");
+    strip.className = "a3-strip";
+    parsed.groups.forEach(function (g, gi) {
+      schemStats.groups++;
+      var repStep;
+      if (parsed.mode === "range") repStep = g.range[0];
+      else repStep = parsed.groups.length <= 1 ? 1 : Math.round(gi * (data.steps.length - 1) / (parsed.groups.length - 1)) + 1;
+      var title = cleanTitle(g.title || "");
+      var diagramN = legendMatch(title);
+      var info = snapInfo(data, repStep);
+      var stepObj = data.steps.filter(function (s) { return s.n === repStep; })[0] || data.steps[repStep - 1];
+      function go() {
+        if (diagramN) { gotoDiagram(diagramN); return; }
+        var st = stageFor(data, repStep);
+        if (st) {
+          var f = data.figs[st.fi];
+          if (f) {
+            scrollCentre(f.el);
+            if (st.marks.length) flash(st.marks[0].el, "a3-flash", 2300);
+          }
+          if (stepObj) setTimeout(function () { openPop(data, stepObj); }, REDUCED ? 60 : 700);
+        } else if (stepObj) {
+          /* capture-less step: take the reader to the step itself */
+          scrollCentre(stepObj.row); flash(stepObj.row, "a3-flash", 2300);
+        }
+      }
+      g.els.forEach(function (el) {
+        el.classList.add("a3-node");
+        el.addEventListener("click", go);
+        if (el.tagName.toLowerCase() === "rect") {
+          el.setAttribute("tabindex", "0"); el.setAttribute("role", "button");
+          el.setAttribute("aria-label", "Schematic box: " + title + " — go to " + (diagramN ? "component " + diagramN + " on the call-out diagram" : "step " + repStep + "'s snapshot"));
+          el.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); }
+          });
+        }
+      });
+      if (diagramN) schemStats.diagram++; else schemStats.stage++;
+      var tile = document.createElement("div");
+      tile.className = "a3-tile"; tile.setAttribute("role", "button"); tile.setAttribute("tabindex", "0");
+      tile.setAttribute("aria-label", "Schematic box: " + title + " — go to " + (diagramN ? "component " + diagramN + " on the call-out diagram" : "step " + repStep + "'s snapshot"));
+      if (info) {
+        var ts = makeSnap(info, repStep, false);
+        ts.removeAttribute("role");
+        tile.appendChild(ts);
+      } else {
+        var tn = document.createElement("span");
+        tn.className = "a3-nosnap"; tn.textContent = FALLBACK;
+        tile.appendChild(tn);
+      }
+      var tt = document.createElement("span"); tt.className = "a3-tile-t"; tt.textContent = title;
+      tile.appendChild(tt);
+      var tr2 = document.createElement("span"); tr2.className = "a3-tile-r";
+      tr2.textContent = diagramN ? "COMPONENT " + diagramN + " · STEP " + repStep : "STEP " + repStep;
+      tile.appendChild(tr2);
+      tile.addEventListener("click", go);
+      tile.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); }
+      });
+      strip.appendChild(tile);
+    });
+    if (strip.children.length) { fig.parentNode.insertBefore(strip, fig.nextSibling); schemStats.strips++; }
+  });
+
+  /* ---------- go ---------- */
+  requestAnimationFrame(function () { setTimeout(layoutAll, 80); });
+  window.__a3 = { version: "a3-ch" + CFG.ch + "-1", chapter: CFG.ch, mode: CFG.mode,
+                  coverage: coverage, schematics: schemStats,
+                  legendLinked: Object.keys(legendRows).length,
+                  diagramMarkers: Object.keys(diagramMarkers).length,
+                  fallback: FALLBACK,
+                  stageFor: function (secId, k) {
+                    var sec = document.getElementById(secId);
+                    if (!sec) return null;
+                    var d = dataFor(sec), st = stageFor(d, k);
+                    return st ? { fi: st.fi, marks: st.marks.map(function (m) { return m.num; }) } : null;
+                  } };
+})();
+
+</script>
+<!--/a3:layer-->
 </body></html>
